@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sol is a web developer and photographer building responsive websites and capturing meaningful moments.">
+
+    <meta name="theme-color" content="#101010">
+
+    <title>Sol | Developer & Photographer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: white;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #1b1b1b;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo,
+        h2 span,
+        h1 span {
+            color: #f5c542;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f5c542;
+        }
+
+        section {
+            padding: 65px 8%;
+            scroll-margin-top: 80px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero img {
+            width: 280px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 55px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #bbb;
+            margin: 12px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f5c542;
+            color: #111;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            border: 0;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffd95e;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #202020;
+            padding: 22px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #f5c542;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 9px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        .contact {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #202020;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #f5c542;
+            border-color: #f5c542;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #1b1b1b;
+        }
+
+        footer a,
+        .contact a {
+            color: #f5c542;
+            text-decoration: none;
+        }
+
+        footer a:hover,
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .grid,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h2 class="logo">SOL.</h2>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p>WELCOME TO MY PORTFOLIO</p>
+
+            <h1>I'm <span>Sol.</span></h1>
+
+            <h2>Web Developer & Photographer</h2>
+
+            <p>
+                I build responsive websites, solve problems with technology
+                and capture meaningful moments through photography.
+            </p>
+
+            <a href="#projects" class="btn">
+                Explore My Work
+            </a>
+
+        </div>
+
+        <img
+            src="mp portfolio/assets .portfolio/lido.jpg"
+            alt="Portrait of Sol"
+        >
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+
+        <h2>About <span>Me</span></h2>
+
+        <p>
+            I'm Sol, a web developer and photographer passionate about
+            technology, creativity and building useful digital experiences.
+            I enjoy learning, creating projects and improving my skills.
+        </p>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+
+        <h2>My <span>Skills</span></h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>HTML</h3>
+                <p>Building structured web pages.</p>
+            </div>
+
+            <div class="card">
+                <h3>CSS</h3>
+                <p>Creating responsive and attractive designs.</p>
+            </div>
+
+            <div class="card">
+                <h3>JavaScript</h3>
+                <p>Developing interactive web experiences.</p>
+            </div>
+
+            <div class="card">
+                <h3>Git & GitHub</h3>
+                <p>Version control and project management.</p>
+            </div>
+
+            <div class="card">
+                <h3>Backend & Databases</h3>
+                <p>Server-side development and database management.</p>
+            </div>
+
+            <div class="card">
+                <h3>Photography</h3>
+                <p>Creative photography and visual storytelling.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+
+        <h2>My <span>Projects</span></h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>WARROOM</h3>
+
+                <p>
+                    A community website focused on growth,
+                    skills development and opportunities.
+                </p>
+
+                <a
+                    class="btn"
+                    href="https://warroom-r6wi.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Project
+                </a>
+            </div>
+
+
+            <div class="card">
+                <h3>Photography</h3>
+
+                <p>
+                    My creative photography collection
+                    and visual storytelling.
+                </p>
+
+                <a href="#gallery" class="btn">
+                    View Gallery
+                </a>
+            </div>
+
+
+            <div class="card">
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    A showcase of my web development
+                    and creative work.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTOGRAPHY GALLERY -->
+    <section id="gallery">
+
+        <h2>My <span>Photography</span></h2>
+
+        <div class="gallery">
+
+            <img
+                src="mp portfolio/assets .portfolio/lido.jpg"
+                alt="Portrait photography"
+                loading="lazy"
+            >
+
+            <img
+                src="mp portfolio/assets .portfolio/silohate.png"
+                alt="Silhouette photography"
+                loading="lazy"
+            >
+
+            <img
+                src="mp portfolio/assets .portfolio/photo man.jpeg"
+                alt="Creative portrait"
+                loading="lazy"
+            >
+
+            <img
+                src="mp portfolio/assets .portfolio/IMG_E3385.JPG"
+                alt="Photography collection"
+                loading="lazy"
+            >
+
+            <img
+                src="mp portfolio/assets .portfolio/mom.jpg"
+                alt="Cherished family memory"
+                loading="lazy"
+            >
+
+            <img
+                src="mp portfolio/assets .portfolio/Screenshot 2026-10-08 at 09.09.53.png"
+                alt="Creative digital work"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+
+        <div class="contact">
+
+            <h2>Let's <span>Connect</span></h2>
+
+            <p>
+                Have a project, collaboration or opportunity?
+                Send me a message. I'd love to hear from you.
+            </p>
+
+            <form id="contactForm">
+
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                >
+
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="Your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Your message"
+                    required
+                ></textarea>
+
+                <button class="btn" type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+            <p>Or email me directly:</p>
+
+            <a href="mailto:solcambel610@gmail.com?subject=Portfolio%20Enquiry">
+                solcambel610@gmail.com
+            </a>
+
+            <br>
+
+            <button
+                class="btn"
+                type="button"
+                id="copyEmail"
+            >
+                Copy Email
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © <span id="year"></span> Sol.
+            All Rights Reserved.
+        </p>
+
+        <a
+            href="https://github.com/solcamp"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub
+        </a>
+
+    </footer>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
