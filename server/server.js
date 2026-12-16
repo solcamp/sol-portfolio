@@ -143,7 +143,7 @@ app.post("/api/contact", async (req, res) => {
 });
 
 // Start server and keep a reference to it
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
     console.log("----------------------------------");
     console.log("SOL PORTFOLIO BACKEND");
     console.log("----------------------------------");
