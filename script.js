@@ -28,8 +28,8 @@ if (contactForm) {
         }
 
         try {
-            const response = await fetch(
-                "http://localhost:3000/api/contact",
+            const response = await fetch
+            ("https://sol-portfolio-1.onrender.com/api/contact", 
                 {
                     method: "POST",
                     headers: {
@@ -51,8 +51,8 @@ if (contactForm) {
                 );
             }
 
-            alert("Thank you! Your message has been received.");
-            contactForm.reset();
+            alert(result.message || "Thank you! Your message has been received.");
+contactForm.reset();
 
         } catch (error) {
             console.error("Contact form error:", error);
