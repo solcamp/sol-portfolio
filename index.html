@@ -1,567 +1,938 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- GOOGLE SEARCH CONSOLE VERIFICATION -->
-    <meta name="google-site-verification" content="71Y9KHNbxAL9K8arbd9JLlOBaFP2ACYjNq_NUtL8XQg">
+    <title>Sol | Web Developer & Photographer</title>
 
-    <!-- SEO -->
-    <meta name="description" content="Sol is a web developer and photographer building responsive websites, developing digital solutions and capturing meaningful moments.">
-
-    <meta name="keywords" content="Sol Campbell, Sol, Web Developer, Photographer, HTML, CSS, JavaScript, Web Development, Kenya">
-
+    <meta name="description" content="Sol is a web developer and photographer based in Nairobi, Kenya, building responsive websites and capturing meaningful visual stories.">
+    <meta name="keywords" content="Sol, Web Developer, Photographer, JavaScript, Web Design, Nairobi Kenya">
     <meta name="author" content="Sol">
+    <meta name="theme-color" content="#090909">
 
-    <meta name="theme-color" content="#101010">
-
-    <!-- SOCIAL MEDIA PREVIEW -->
     <meta property="og:title" content="Sol | Web Developer & Photographer">
-    <meta property="og:description" content="Explore Sol's web development projects, technical skills and photography portfolio.">
+    <meta property="og:description" content="Building meaningful digital experiences and capturing stories through photography.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sol-portfolio-nine.vercel.app/">
 
-    <title>Sol | Web Developer & Photographer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- CSS STYLING -->
-    <style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #101010;
-            color: white;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #1b1b1b;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo,
-        h2 span,
-        h1 span {
-            color: #f5c542;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #f5c542;
-        }
-
-        section {
-            padding: 65px 8%;
-            scroll-margin-top: 80px;
-        }
-
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .hero-content {
-            max-width: 600px;
-        }
-
-        .hero img {
-            width: 280px;
-            height: 330px;
-            object-fit: cover;
-            border-radius: 15px;
-        }
-
-        h1 {
-            font-size: 55px;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-        }
-
-        p {
-            color: #bbb;
-            margin: 12px 0;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #f5c542;
-            color: #111;
-            padding: 11px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 10px;
-            border: 0;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .btn:hover {
-            background: #ffd95e;
-            transform: translateY(-2px);
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .card {
-            background: #202020;
-            padding: 22px;
-            border-radius: 10px;
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card h3 {
-            color: #f5c542;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            border-radius: 9px;
-            transition: transform 0.3s;
-        }
-
-        .gallery img:hover {
-            transform: scale(1.02);
-        }
-
-        .contact {
-            max-width: 650px;
-            margin: auto;
-            text-align: center;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            background: #202020;
-            color: white;
-            border: 1px solid #555;
-            border-radius: 6px;
-            font: inherit;
-        }
-
-        input:focus,
-        textarea:focus {
-            outline: 2px solid #f5c542;
-            border-color: #f5c542;
-        }
-
-        textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #1b1b1b;
-        }
-
-        footer a,
-        .contact a {
-            color: #f5c542;
-            text-decoration: none;
-        }
-
-        footer a:hover,
-        .contact a:hover {
-            text-decoration: underline;
-        }
-
-        /* MOBILE RESPONSIVENESS */
-
-        @media (max-width: 700px) {
-
-            header {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
-            }
-
-            nav a {
-                margin: 0;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero img {
-                max-width: 100%;
-                height: auto;
-            }
-
-            h1 {
-                font-size: 40px;
-            }
-
-            .grid,
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-        }
-
-    </style>
-
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 
 <body>
 
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <span>S.</span>
+            <p>CREATING SOMETHING MEANINGFUL</p>
+        </div>
+    </div>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        <div class="announcement-track">
+            <span>BUILDING DIGITAL EXPERIENCES ✳ CAPTURING REAL MOMENTS ✳ CREATING WITH PURPOSE ✳</span>
+            <span>BUILDING DIGITAL EXPERIENCES ✳ CAPTURING REAL MOMENTS ✳ CREATING WITH PURPOSE ✳</span>
+        </div>
+    </div>
+
     <!-- HEADER -->
-    <header>
+    <header class="site-header">
+        <div class="header-inner">
 
-        <h2 class="logo">SOL.</h2>
+            <a href="#home" class="logo">SOL<span>.</span></a>
 
-        <nav aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </header>
-
-
-    <!-- HOME SECTION -->
-    <section class="hero" id="home">
-
-        <div class="hero-content">
-
-            <p>WELCOME TO MY PORTFOLIO</p>
-
-            <h1>I'm <span>Sol.</span></h1>
-
-            <h2>Web Developer & Photographer</h2>
-
-            <p>
-                I build responsive websites, solve problems with technology
-                and capture meaningful moments through photography.
-            </p>
-
-            <a href="#projects" class="btn">
-                Explore My Work
-            </a>
-
-        </div>
-
-        <img
-            src="mp portfolio/assets .portfolio/lido.jpg"
-            alt="Portrait of Sol"
-        >
-
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-
-        <h2>About <span>Me</span></h2>
-
-        <p>
-            I'm Sol, a web developer and photographer passionate about
-            technology, creativity and building useful digital experiences.
-            I enjoy learning, creating projects and improving my skills.
-        </p>
-
-    </section>
-
-
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-
-        <h2>My <span>Skills</span></h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>HTML</h3>
-                <p>Building structured web pages.</p>
-            </div>
-
-            <div class="card">
-                <h3>CSS</h3>
-                <p>Creating responsive and attractive designs.</p>
-            </div>
-
-            <div class="card">
-                <h3>JavaScript</h3>
-                <p>Developing interactive web experiences.</p>
-            </div>
-
-            <div class="card">
-                <h3>Git & GitHub</h3>
-                <p>Version control and project management.</p>
-            </div>
-
-            <div class="card">
-                <h3>Backend & Databases</h3>
-                <p>Server-side development and database management.</p>
-            </div>
-
-            <div class="card">
-                <h3>Photography</h3>
-                <p>Creative photography and visual storytelling.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-
-        <h2>My <span>Projects</span></h2>
-
-        <div class="grid">
-
-            <div class="card">
-
-                <h3>WARROOM</h3>
-
-                <p>
-                    A community website focused on growth,
-                    skills development and opportunities.
-                </p>
-
-                <a
-                    class="btn"
-                    href="https://warroom-r6wi.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    View Project
-                </a>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>Photography</h3>
-
-                <p>
-                    My creative photography collection
-                    and visual storytelling.
-                </p>
-
-                <a href="#gallery" class="btn">
-                    View Gallery
-                </a>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>Personal Portfolio</h3>
-
-                <p>
-                    A showcase of my web development
-                    and creative work.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PHOTOGRAPHY GALLERY -->
-    <section id="gallery">
-
-        <h2>My <span>Photography</span></h2>
-
-        <div class="gallery">
-
-            <img
-                src="mp portfolio/assets .portfolio/lido.jpg"
-                alt="Portrait photography"
-                loading="lazy"
-            >
-
-            <img
-                src="mp portfolio/assets .portfolio/silohate.png"
-                alt="Silhouette photography"
-                loading="lazy"
-            >
-
-            <img
-                src="mp portfolio/assets .portfolio/photo man.jpeg"
-                alt="Creative portrait photography"
-                loading="lazy"
-            >
-
-            <img
-                src="mp portfolio/assets .portfolio/IMG_E3385.JPG"
-                alt="Photography collection"
-                loading="lazy"
-            >
-
-            <img
-                src="mp portfolio/assets .portfolio/mom.jpg"
-                alt="Cherished family memory"
-                loading="lazy"
-            >
-
-            <img
-                src="mp portfolio/assets .portfolio/Screenshot 2026-10-08 at 09.09.53.png"
-                alt="Creative digital work"
-                loading="lazy"
-            >
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-
-        <div class="contact">
-
-            <h2>Let's <span>Connect</span></h2>
-
-            <p>
-                Have a project, collaboration or opportunity?
-                Send me a message. I'd love to hear from you.
-            </p>
-
-            <form id="contactForm">
-
-                <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    placeholder="Your name"
-                    autocomplete="name"
-                    required
-                >
-
-                <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Your email"
-                    autocomplete="email"
-                    required
-                >
-
-                <textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message"
-                    required
-                ></textarea>
-
-                <button class="btn" type="submit">
-                    Send Message
-                </button>
-
-            </form>
-
-            <p>Or email me directly:</p>
-
-            <a href="mailto:solcambel610@gmail.com?subject=Portfolio%20Enquiry">
-                solcambel610@gmail.com
-            </a>
-
-            <br>
-
-            <button
-                class="btn"
+            <button id="menuToggle" class="menu-toggle"
                 type="button"
-                id="copyEmail"
-            >
-                Copy Email
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navMenu">
+                ☰
             </button>
 
+            <nav id="navMenu" class="nav-menu">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#photography">Photography</a>
+                <a href="#journey">Journey</a>
+                <a href="#social">Social</a>
+                <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+            </nav>
+
         </div>
+    </header>
 
-    </section>
+    <main>
 
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-text">
+
+                    <div class="eyebrow">
+                        WEB DEVELOPER · PHOTOGRAPHER · CREATIVE
+                    </div>
+
+                    <div class="availability-badge">
+                        Available for selected projects
+                    </div>
+
+                    <h1>
+                        Ideas Made
+                        <span>Visible.</span>
+                    </h1>
+
+                    <p class="hero-intro">
+                        I'm Sol — Web Developer & Photographer.
+                    </p>
+
+                    <p class="hero-description">
+                        I combine technology, creativity and innovation
+                        to build meaningful digital experiences and
+                        capture powerful visual stories.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work ↗
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Get In Touch
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+
+                        <div class="stat-item">
+                            <strong>Web</strong>
+                            <span>Digital Experiences</span>
+                        </div>
+
+                        <div class="stat-item">
+                            <strong>Visual</strong>
+                            <span>Creative Photography</span>
+                        </div>
+
+                        <div class="stat-item">
+                            <strong>Growth</strong>
+                            <span>Always Learning</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <img
+                        src="mp portfolio/assets .portfolio/lido.jpg"
+                        alt="Sol — Web Developer and Photographer">
+
+                    <div class="image-caption">
+                        SELECTED PORTRAIT · NAIROBI, KENYA
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="statistics-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">A LITTLE ABOUT MY WORK</span>
+                    <h2>What I <span>Bring to the Table.</span></h2>
+                    <p>
+                        A combination of technology, creativity and
+                        continuous personal development.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <h3>01 — Web Development</h3>
+                        <p>Thoughtful digital experiences built for people.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>02 — Photography</h3>
+                        <p>Visual storytelling through meaningful moments.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>03 — Creative Thinking</h3>
+                        <p>Ideas shaped into purposeful experiences.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>04 — Always Learning</h3>
+                        <p>Growing, experimenting and improving every day.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">GET TO KNOW ME</span>
+                    <h2>Behind the <span>Creativity.</span></h2>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-visual">
+                        <strong>S.</strong>
+                        <p>TECHNOLOGY MEETS CREATIVITY</p>
+                    </div>
+
+                    <div class="about-content">
+
+                        <span class="section-label">WHO I AM</span>
+
+                        <h2>
+                            A developer with an eye for design and
+                            a photographer with a passion for stories.
+                        </h2>
+
+                        <p>
+                            I'm Sol, a web developer and photographer
+                            passionate about creating meaningful digital
+                            experiences and capturing powerful visual stories.
+                        </p>
+
+                        <p>
+                            I enjoy building modern, responsive and
+                            user-friendly websites that combine functionality,
+                            creativity and thoughtful design.
+                        </p>
+
+                        <p>
+                            My technical interests include frontend
+                            development, JavaScript, backend development
+                            and databases. Alongside technology, photography
+                            allows me to explore creativity and communicate
+                            through visuals.
+                        </p>
+
+                        <p>
+                            I believe in continuous learning, meaningful
+                            collaboration and creating work that delivers
+                            real value.
+                        </p>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Let's Work Together ↗
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">WHAT I BRING TO THE TABLE</span>
+                    <h2>Skills & <span>Expertise.</span></h2>
+                    <p>
+                        Technical knowledge and creative skills
+                        that help me turn ideas into experiences.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⌘</div>
+                        <h3>HTML5</h3>
+                        <p>Building structured, accessible and meaningful web experiences.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">✳</div>
+                        <h3>CSS3</h3>
+                        <p>Creating responsive layouts and polished visual experiences.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">JS</div>
+                        <h3>JavaScript</h3>
+                        <p>Developing interactive features and dynamic functionality.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⌘</div>
+                        <h3>Git & GitHub</h3>
+                        <p>Managing projects and tracking changes through version control.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">◈</div>
+                        <h3>Backend & Databases</h3>
+                        <p>Working with backend concepts and databases for web applications.</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">◎</div>
+                        <h3>Photography</h3>
+                        <p>Capturing portraits, creative moments and visual stories.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED WARROOM PROJECT -->
+        <section class="projects" id="projects">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">MY FEATURED WORK</span>
+                    <h2>Built With <span>Purpose.</span></h2>
+                </div>
+
+                <article class="featured-project">
+
+                    <div>
+                        <img
+                            src="mp portfolio/assets .portfolio/website.png"
+                            alt="Warroom community platform">
+                    </div>
+
+                    <div class="featured-project-content">
+
+                        <span class="section-label">
+                            FEATURED PROJECT · 01
+                        </span>
+
+                        <h3>WARROOM</h3>
+
+                        <p>
+                            Warroom is a community platform focused on
+                            nurturing skills, encouraging personal growth,
+                            sharing knowledge and creating opportunities.
+                            It brings people together through learning,
+                            collaboration and community development.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <a href="https://warroom-r6wi.vercel.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary">
+                            Visit Live Website ↗
+                        </a>
+
+                        <a href="https://github.com/solcamp/warroom"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link">
+                            View Source Code ↗
+                        </a>
+
+                    </div>
+                </article>
+
+                <div class="project-grid">
+
+                    <article class="project-card">
+                        <img
+                            src="mp portfolio/assets .portfolio/website.png"
+                            alt="Warroom community website">
+
+                        <div class="project-card-content">
+                            <span class="section-label">01 / WEB DEVELOPMENT</span>
+                            <h3>WARROOM</h3>
+                            <p>
+                                A community platform for skills development,
+                                personal growth, knowledge sharing and opportunities.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                            <a href="https://warroom-r6wi.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link">View Project ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <img
+                            src="mp portfolio/assets .portfolio/web2.png"
+                            alt="Personal portfolio website">
+
+                        <div class="project-card-content">
+                            <span class="section-label">02 / WEB DEVELOPMENT</span>
+                            <h3>PERSONAL PORTFOLIO</h3>
+                            <p>
+                                A digital space showcasing web development,
+                                creative work and photography.
+                            </p>
+                            <div class="project-tech">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                            <a href="https://sol-portfolio-nine.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link">View Project ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <img
+                            src="mp portfolio/assets .portfolio/Screenshot 2026-11-16 at 13.03.10.png"
+                            alt="Interactive JavaScript experience">
+
+                        <div class="project-card-content">
+                            <span class="section-label">03 / DEVELOPMENT</span>
+                            <h3>INTERACTIVE EXPERIENCES</h3>
+                            <p>
+                                Exploring JavaScript and interactive functionality
+                                to create engaging experiences.
+                            </p>
+                            <div class="project-tech">
+                                <span>JavaScript</span><span>Development</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <img
+                            src="mp portfolio/assets .portfolio/silohate.png"
+                            alt="Creative visual storytelling">
+
+                        <div class="project-card-content">
+                            <span class="section-label">04 / PHOTOGRAPHY</span>
+                            <h3>VISUAL STORYTELLING</h3>
+                            <p>
+                                Creative photography focused on atmosphere,
+                                emotion and meaningful details.
+                            </p>
+                            <div class="project-tech">
+                                <span>Photography</span><span>Creativity</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTOGRAPHY -->
+        <section class="photography" id="photography">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">THROUGH MY LENS</span>
+                    <h2>Moments in <span>Focus.</span></h2>
+                    <p>
+                        Every photograph holds a story. A collection of
+                        portraits, creative perspectives and moments
+                        worth remembering.
+                    </p>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="gallery-filters">
+                    <button class="filter-btn active"
+                        data-filter="all" aria-pressed="true">All Work</button>
+
+                    <button class="filter-btn"
+                        data-filter="portraits" aria-pressed="false">Portraits</button>
+
+                    <button class="filter-btn"
+                        data-filter="moments" aria-pressed="false">Moments</button>
+
+                    <button class="filter-btn"
+                        data-filter="creative" aria-pressed="false">Creative</button>
+                </div>
+
+                <!-- GALLERY -->
+                <div class="gallery-grid">
+
+                    <figure class="gallery-item" data-category="portraits">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/lido.jpg"
+                            data-caption="Selected Portrait">
+                            <img src="mp portfolio/assets .portfolio/lido.jpg"
+                                alt="Portrait photography by Sol"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Expressions · Portraits</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/silohate.png"
+                            data-caption="Creative Photography">
+                            <img src="mp portfolio/assets .portfolio/silohate.png"
+                                alt="Creative photography by Sol"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Perspective · Creative</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="portraits">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/photo man.jpeg"
+                            data-caption="Portrait Photography">
+                            <img src="mp portfolio/assets .portfolio/photo man.jpeg"
+                                alt="Portrait photograph by Sol"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Character · Portraits</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="portraits">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/kije.jpg"
+                            data-caption="Portrait Photography — Kije">
+                            <img src="mp portfolio/assets .portfolio/kije.jpg"
+                                alt="Kije portrait photograph"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Kije · Portraits</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="portraits">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/atoto.jpg"
+                            data-caption="Portrait Photography — Atoto">
+                            <img src="mp portfolio/assets .portfolio/atoto.jpg"
+                                alt="Atoto portrait photograph"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Atoto · Portraits</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="portraits">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/warda.jpg"
+                            data-caption="Portrait Photography — Warda">
+                            <img src="mp portfolio/assets .portfolio/warda.jpg"
+                                alt="Warda portrait photograph"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Warda · Portraits</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="moments">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/graduation.jpg"
+                            data-caption="Graduation — A Special Moment">
+                            <img src="mp portfolio/assets .portfolio/graduation.jpg"
+                                alt="Graduation photograph"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Graduation · Moments</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/IMG_E3385.JPG"
+                            data-caption="Creative Photography">
+                            <img src="mp portfolio/assets .portfolio/IMG_E3385.JPG"
+                                alt="Creative visual story by Sol"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Visual Stories · Creative</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="moments">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/mom.jpg"
+                            data-caption="A Memory Worth Keeping">
+                            <img src="mp portfolio/assets .portfolio/mom.jpg"
+                                alt="A personal family memory"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Memories · Moments</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/Screenshot 2026-10-08 at 09.09.53.png"
+                            data-caption="Creative Digital Work">
+                            <img src="mp portfolio/assets .portfolio/Screenshot 2026-10-08 at 09.09.53.png"
+                                alt="Creative digital work by Sol"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Details · Creative</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/website.png"
+                            data-caption="Warroom Digital Design">
+                            <img src="mp portfolio/assets .portfolio/website.png"
+                                alt="Warroom website design"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Digital Creativity</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/web2.png"
+                            data-caption="Personal Portfolio Design">
+                            <img src="mp portfolio/assets .portfolio/web2.png"
+                                alt="Personal portfolio website"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Digital Experiences</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" data-category="creative">
+                        <button class="gallery-image-button"
+                            type="button"
+                            data-lightbox
+                            data-image="mp portfolio/assets .portfolio/Screenshot 2026-11-16 at 13.03.10.png"
+                            data-caption="Interactive Development">
+                            <img src="mp portfolio/assets .portfolio/Screenshot 2026-11-16 at 13.03.10.png"
+                                alt="Interactive development project"
+                                loading="lazy">
+                        </button>
+                        <figcaption class="gallery-caption">Experimentation · Digital</figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="journey" id="journey">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">THE PROCESS OF GROWING</span>
+                    <h2>My Creative <span>Journey.</span></h2>
+                    <p>
+                        Every step is an opportunity to learn,
+                        experiment and become better at what I do.
+                    </p>
+                </div>
+
+                <div class="journey-list">
+
+                    <article class="journey-item">
+                        <h3>Web Development Foundations</h3>
+                        <p>
+                            Building a strong understanding of web development
+                            through HTML, CSS and the fundamentals of creating websites.
+                        </p>
+                    </article>
+
+                    <article class="journey-item">
+                        <h3>JavaScript & Interactivity</h3>
+                        <p>
+                            Exploring JavaScript to create interactive features
+                            and dynamic user experiences.
+                        </p>
+                    </article>
+
+                    <article class="journey-item">
+                        <h3>Real-World Projects</h3>
+                        <p>
+                            Applying my knowledge through practical projects,
+                            developing solutions and improving my approach.
+                        </p>
+                    </article>
+
+                    <article class="journey-item">
+                        <h3>Continuous Growth</h3>
+                        <p>
+                            Learning new technologies, improving my creative
+                            skills and finding better ways to create meaningful work.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL MEDIA -->
+        <section id="social">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">LET'S CONNECT</span>
+                    <h2>Find Me <span>Beyond Here.</span></h2>
+                    <p>
+                        Follow my journey, explore my work and stay connected
+                        as I continue building, learning and creating.
+                    </p>
+                </div>
+
+                <div class="social-showcase">
+
+                    <a href="https://github.com/solcamp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-card">
+                        <div>
+                            <h3>GitHub</h3>
+                            <p>@solcamp · Code and projects</p>
+                        </div>
+                        <span class="social-icon">↗</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/solcampbell8/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-card">
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>@solcampbell8 · Photography and moments</p>
+                        </div>
+                        <span class="social-icon">↗</span>
+                    </a>
+
+                    <a href="mailto:solcambel610@gmail.com"
+                        class="social-card">
+                        <div>
+                            <h3>Email</h3>
+                            <p>Let's start a conversation</p>
+                        </div>
+                        <span class="social-icon">↗</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">HAVE A PROJECT IN MIND?</span>
+                    <h2>Let's Make <span>It Happen.</span></h2>
+                    <p>
+                        Have an idea, a project or an opportunity?
+                        I'd love to hear from you. Let's create
+                        something meaningful together.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info">
+
+                        <h3>Get In Touch</h3>
+
+                        <p>
+                            Whether it's a website, a creative project
+                            or a collaboration, feel free to reach out.
+                        </p>
+
+                        <div class="contact-detail">
+                            <strong>EMAIL</strong>
+                            <a href="mailto:solcambel610@gmail.com">
+                                solcambel610@gmail.com
+                            </a>
+                        </div>
+
+                        <div class="contact-detail">
+                            <strong>LOCATION</strong>
+                            <span>Nairobi, Kenya</span>
+                        </div>
+
+                        <div class="contact-detail">
+                            <strong>AVAILABILITY</strong>
+                            <span>Open to opportunities</span>
+                        </div>
+
+                    </div>
+
+                    <form class="contact-form" id="contactForm">
+
+                        <h3>Tell Me About Your Idea.</h3>
+
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                                autocomplete="tel"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="What would you like to discuss?"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Tell me about your project or opportunity..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Message ↗
+                        </button>
+
+                        <p id="formStatus" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOSING -->
+        <section class="closing-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">THE NEXT GREAT IDEA STARTS WITH A CONVERSATION</span>
+                    <h2>Let's Create Something <span>Great.</span></h2>
+                    <a href="#contact" class="btn btn-primary">
+                        Start a Conversation ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="site-footer">
+        <div class="footer-content">
 
-        <p>
-            © <span id="year"></span> Sol.
-            All Rights Reserved.
-        </p>
+            <div>
+                <a href="#home" class="footer-logo">SOL<span>.</span></a>
+                <p>
+                    Web Developer. Photographer.
+                    Always creating something meaningful.
+                </p>
+            </div>
 
-        <a
-            href="https://github.com/solcamp"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            GitHub
-        </a>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#photography">Photography</a>
+                <a href="#contact">Contact</a>
+            </div>
 
+            <div class="footer-socials">
+                <a href="https://github.com/solcamp"
+                    target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.instagram.com/solcampbell8/"
+                    target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                <a href="mailto:solcambel610@gmail.com">Email ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Sol. All rights reserved.</p>
+            <a href="#home" id="backToTop">Back to Top ↑</a>
+        </div>
     </footer>
 
+    <!-- LIGHTBOX -->
+    <div id="lightbox" aria-hidden="true">
+
+        <button id="lightboxClose"
+            type="button"
+            aria-label="Close image viewer">
+            &times;
+        </button>
+
+        <img id="lightboxImage" src="" alt="">
+
+        <p id="lightboxCaption"></p>
+
+    </div>
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
